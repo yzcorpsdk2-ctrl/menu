@@ -1,0 +1,290 @@
+
+html_content = '''<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu · YZ Payroll System</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+--epf-blue: #1a4f8a; --epf-blue-light: #e8f0fa; --epf-blue-soft: #f4f8fd;
+--epf-border: #d4e0ee; --epf-border-soft: #e6eef7;
+--epf-text: #1f2d3d; --epf-muted: #64748b; --epf-bg: #f7fafd;
+
+--nav-h: 52px;
+--nav-bg-1: #0b1b30; --nav-bg-2: #123153; --nav-hover: #16345c;
+--nav-text: #cbd9ea; --nav-accent: #4d9fff;
+--dropdown-bg: #ffffff;
+--dropdown-shadow: 0 8px 24px rgba(16,32,56,.15);
+
+--shadow-sm: 0 1px 2px rgba(16,32,56,.05), 0 2px 10px rgba(16,32,56,.05);
+--shadow-md: 0 8px 24px rgba(16,32,56,.10);
+}
+body {
+font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+background: var(--epf-bg); color: var(--epf-text);
+min-height: 100vh; line-height: 1.5; font-size: 14px;
+-webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar {
+position: sticky; top: 0; z-index: 200;
+display: flex; align-items: stretch; flex-wrap: wrap;
+background: linear-gradient(90deg, var(--nav-bg-1) 0%, var(--nav-bg-2) 100%);
+padding: 0 1rem; min-height: var(--nav-h);
+box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+border-bottom: 1px solid rgba(77,159,255,0.18);
+}
+.navbar .nav-brand {
+display: flex; align-items: center; gap: 0.55rem;
+color: #fff; font-weight: 800; font-size: 0.78rem;
+letter-spacing: 0.1em; text-transform: uppercase;
+padding-right: 1.1rem; margin-right: 0.5rem;
+border-right: 1px solid rgba(255,255,255,0.12);
+white-space: nowrap;
+}
+.navbar .nav-brand .logo {
+width: 28px; height: 28px; border-radius: 7px;
+background: linear-gradient(135deg, #4d9fff, #1a4f8a);
+display: flex; align-items: center; justify-content: center;
+color: #fff; font-size: 0.85rem; font-weight: 800;
+box-shadow: 0 2px 6px rgba(77,159,255,0.35);
+}
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+.main-container {
+max-width: 1200px;
+margin: 2rem auto;
+padding: 0 1.75rem;
+}
+
+.page-header {
+text-align: center;
+margin-bottom: 2.5rem;
+}
+.page-header h1 {
+font-size: 1.8rem;
+font-weight: 800;
+color: var(--epf-blue);
+margin-bottom: 0.5rem;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 0.75rem;
+}
+.page-header p {
+color: var(--epf-muted);
+font-size: 0.95rem;
+}
+
+/* ============================================================
+   MENU GRID
+   ============================================================ */
+.menu-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+gap: 1.25rem;
+}
+
+.menu-card {
+background: #fff;
+border: 1px solid var(--epf-border);
+border-radius: 12px;
+padding: 1.5rem;
+box-shadow: var(--shadow-sm);
+transition: transform 0.15s, box-shadow 0.15s;
+cursor: pointer;
+text-decoration: none;
+color: inherit;
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.menu-card::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 4px;
+background: linear-gradient(90deg, var(--card-color-1, #4d9fff), var(--card-color-2, #1a4f8a));
+}
+.menu-card:hover {
+transform: translateY(-3px);
+box-shadow: var(--shadow-md);
+}
+
+.menu-icon {
+width: 64px;
+height: 64px;
+border-radius: 16px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.8rem;
+color: #fff;
+background: linear-gradient(135deg, var(--card-color-1, #4d9fff), var(--card-color-2, #1a4f8a));
+box-shadow: 0 4px 12px rgba(26,79,138,0.2);
+margin-bottom: 1rem;
+}
+
+.menu-title {
+font-size: 1.15rem;
+font-weight: 700;
+color: var(--epf-text);
+margin-bottom: 0.5rem;
+}
+
+.menu-description {
+font-size: 0.85rem;
+color: var(--epf-muted);
+line-height: 1.5;
+}
+
+/* Card color variants */
+.menu-card.c-blue { --card-color-1: #4d9fff; --card-color-2: #1a4f8a; }
+.menu-card.c-green { --card-color-1: #34d399; --card-color-2: #0f7a54; }
+.menu-card.c-purple { --card-color-1: #a78bfa; --card-color-2: #7c3aed; }
+.menu-card.c-orange { --card-color-1: #fbbf24; --card-color-2: #ea580c; }
+.menu-card.c-red { --card-color-1: #fb7185; --card-color-2: #dc2626; }
+.menu-card.c-cyan { --card-color-1: #22d3ee; --card-color-2: #0891b2; }
+.menu-card.c-pink { --card-color-1: #f472b6; --card-color-2: #db2777; }
+.menu-card.c-indigo { --card-color-1: #818cf8; --card-color-2: #4f46e5; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+.navbar { padding: 0 0.5rem; }
+.navbar .nav-brand { padding-right: 0.6rem; margin-right: 0.25rem; }
+.navbar .nav-brand .brand-text { display: none; }
+.main-container { padding: 0 1rem; margin: 1.5rem auto; }
+.page-header h1 { font-size: 1.5rem; }
+.menu-grid { grid-template-columns: 1fr; gap: 1rem; }
+.menu-card { padding: 1.25rem; }
+.menu-icon { width: 56px; height: 56px; font-size: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+<div class="nav-brand">
+<span class="logo">Y</span>
+<span class="brand-text">YZ Payroll Menu</span>
+</div>
+</nav>
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="main-container">
+<div class="page-header">
+<h1><i class="fas fa-th-large"></i> Salary System Menu</h1>
+<p>Select a warehouse to access the payroll system</p>
+</div>
+
+<div class="menu-grid">
+<!-- salarysystem - Dashboard -->
+<a href="https://yzcorpsdk2-ctrl.github.io/salarysystem/dashboard.html" class="menu-card c-blue" target="_blank">
+<div class="menu-icon">
+<i class="fas fa-chart-line"></i>
+</div>
+<div class="menu-title">Salary System</div>
+<div class="menu-description">Main payroll dashboard with comprehensive salary management and analytics</div>
+</a>
+
+<!-- 122 -->
+<a href="https://yzcorpsdk2-ctrl.github.io/122/122.html" class="menu-card c-green" target="_blank">
+<div class="menu-icon">
+<i class="fas fa-building"></i>
+</div>
+<div class="menu-title">Warehouse 122</div>
+<div class="menu-description">Payroll system for warehouse 122 operations</div>
+</a>
+
+<!-- 123 -->
+<a href="https://yzcorpsdk2-ctrl.github.io/123/123.html" class="menu-card c-purple" target="_blank">
+<div class="menu-icon">
+<i class="fas fa-warehouse"></i>
+</div>
+<div class="menu-title">Warehouse 123</div>
+<div class="menu-description">Payroll system for warehouse 123 operations</div>
+</a>
+
+<!-- 124 -->
+<a href="https://yzcorpsdk2-ctrl.github.io/124/124.html" class="menu-card c-orange" target="_blank">
+<div class="menu-icon">
+<i class="fas fa-boxes"></i>
+</div>
+<div class="menu-title">Warehouse 124</div>
+<div class="menu-description">Payroll system for warehouse 124 operations</div>
+</a>
+
+<!-- 125 -->
+<a href="https://yzcorpsdk2-ctrl.github.io/125/125.html" class="menu-card c-red" target="_blank">
+<div class="menu-icon">
+<i class="fas fa-truck-loading"></i>
+</div>
+<div class="menu-title">Warehouse 125</div>
+<div class="menu-description">Payroll system for warehouse 125 operations</div>
+</a>
+
+<!-- 126 -->
+<a href="https://yzcorpsdk2-ctrl.github.io/126/126.html" class="menu-card c-cyan" target="_blank">
+<div class="menu-icon">
+<i class="fas fa-dolly"></i>
+</div>
+<div class="menu-title">Warehouse 126</div>
+<div class="menu-description">Payroll system for warehouse 126 operations</div>
+</a>
+</div>
+</div>
+
+</body>
+</html>'''
+
+with open('menu.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print("menu.html 文件已创建成功！")
+print("\n文件包含以下功能：")
+print("1. 与 dashboard.html 完全一致的导航栏样式")
+print("2. 统一的配色方案和视觉风格")
+print("3. 6个仓库的菜单卡片，每个都有独特的颜色主题")
+print("4. 响应式设计，支持移动端")
+print("5. 悬停效果和流畅的动画过渡")
+print("\n跳转链接：")
+print("- salarysystem → https://yzcorpsdk2-ctrl.github.io/salarysystem/dashboard.html")
+print("- 122 → https://yzcorpsdk2-ctrl.github.io/122/122.html")
+print("- 123 → https://yzcorpsdk2-ctrl.github.io/123/123.html")
+print("- 124 → https://yzcorpsdk2-ctrl.github.io/124/124.html")
+print("- 125 → https://yzcorpsdk2-ctrl.github.io/125/125.html")
+print("- 126 → https://yzcorpsdk2-ctrl.github.io/126/126.html")
+
+ # Result 
+menu.html 文件已创建成功！
+
+文件包含以下功能：
+1. 与 dashboard.html 完全一致的导航栏样式
+2. 统一的配色方案和视觉风格
+3. 6个仓库的菜单卡片，每个都有独特的颜色主题
+4. 响应式设计，支持移动端
+5. 悬停效果和流畅的动画过渡
+
+跳转链接：
+- salarysystem → https://yzcorpsdk2-ctrl.github.io/salarysystem/dashboard.html
+- 122 → https://yzcorpsdk2-ctrl.github.io/122/122.html
+- 123 → https://yzcorpsdk2-ctrl.github.io/123/123.html
+- 124 → https://yzcorpsdk2-ctrl.github.io/124/124.html
+- 125 → https://yzcorpsdk2-ctrl.github.io/125/125.html
+- 126 → https://yzcorpsdk2-ctrl.github.io/126/126.html
